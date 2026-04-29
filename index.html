@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>건물 출입 시스템</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>건물 출입 관리 시스템</h1>
+        <p>QR 코드로 출입을 확인하세요.</p>
+    </header>
+
+    <div class="main-container">
+        <div class="gate-section">
+            <div class="display">
+                <h2>출입 게이트</h2>
+                <div id="status" class="status neutral">대기 중</div>
+                <p id="message">QR 코드를 스캔하세요.</p>
+            </div>
+
+            <div class="scanner">
+                <h3>카메라 스캔</h3>
+                <video id="video" width="320" height="240" autoplay></video>
+                <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+                <br>
+                <button id="scanBtn" class="btn">스캔 시작</button>
+                <button id="stopBtn" class="btn" style="display:none;">스캔 중지</button>
+            </div>
+
+            <div class="upload-section">
+                <h3>QR 코드 이미지 업로드</h3>
+                <input type="file" id="fileInput" accept="image/*">
+                <br>
+                <button id="uploadBtn" class="btn">업로드 및 확인</button>
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h2>관리자 패널</h2>
+            <div class="registered-ids">
+                <h3>등록된 ID 목록</h3>
+                <ul id="idList"></ul>
+                <input type="text" id="newId" placeholder="새 ID 입력 (7자리 숫자)">
+                <button id="addIdBtn" class="btn">ID 등록</button>
+            </div>
+
+            <div class="access-log">
+                <h3>출입 로그</h3>
+                <ul id="logList"></ul>
+                <button id="clearLogBtn" class="btn">로그 초기화</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
